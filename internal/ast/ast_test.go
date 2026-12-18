@@ -6,7 +6,8 @@ import (
 	"trubo-lang/internal/token"
 )
 
-func lit(v int64) *IntLit { return &IntLit{Value: v} }
+func lit(v int64) *IntLit   { return &IntLit{Value: v} }
+func id(name string) *Ident { return &Ident{Name: name} }
 
 func TestPrint(t *testing.T) {
 	tests := []struct {
@@ -22,6 +23,8 @@ func TestPrint(t *testing.T) {
 		{&BoolLit{Value: true}, "true"},
 		{&BoolLit{Value: false}, "false"},
 		{&NilLit{}, "nil"},
+		{&Call{Fn: id("f")}, "(call f)"},
+		{&Call{Fn: id("sum"), Args: []Expr{id("xs"), lit(3)}}, "(call sum xs 3)"},
 	}
 	for _, tt := range tests {
 		if got := Print(tt.expr); got != tt.want {

@@ -75,6 +75,15 @@ type Unary struct {
 func (n *Unary) Pos() token.Pos { return n.At }
 func (*Unary) exprNode()        {}
 
+type Call struct {
+	At   token.Pos
+	Fn   Expr   // the thing being called.. like an Ident like sum
+	Args []Expr // zero or more arguments
+}
+
+func (n *Call) Pos() token.Pos { return n.At }
+func (*Call) exprNode()        {}
+
 // Print renders an expression tree as one line, Lisp style:
 // 1 + 2 * 3 prints as (+ 1 (* 2 3)).
 func Print(e Expr) string {
@@ -91,6 +100,12 @@ func Print(e Expr) string {
 		return n.Name
 	case *Unary:
 		return "(" + n.Op.String() + " " + Print(n.X) + ")"
+	case *Call:
+		s := "(call " + Print(n.Fn)
+		for _, arg := range n.Args {
+			s += " " + Print(arg)
+		}
+		return s + ")"
 	}
 	return fmt.Sprintf("<unknown %T>", e)
 }
