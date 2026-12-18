@@ -66,6 +66,15 @@ type Ident struct {
 func (n *Ident) Pos() token.Pos { return n.At }
 func (*Ident) exprNode()        {}
 
+type Unary struct {
+	At token.Pos
+	Op token.Kind
+	X  Expr
+}
+
+func (n *Unary) Pos() token.Pos { return n.At }
+func (*Unary) exprNode()        {}
+
 // Print renders an expression tree as one line, Lisp style:
 // 1 + 2 * 3 prints as (+ 1 (* 2 3)).
 func Print(e Expr) string {
@@ -80,6 +89,8 @@ func Print(e Expr) string {
 		return "nil"
 	case *Ident:
 		return n.Name
+	case *Unary:
+		return "(" + n.Op.String() + " " + Print(n.X) + ")"
 	}
 	return fmt.Sprintf("<unknown %T>", e)
 }

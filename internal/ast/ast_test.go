@@ -17,6 +17,7 @@ func TestPrint(t *testing.T) {
 		{&Binary{Op: token.PLUS, X: lit(1), Y: lit(1)}, "(+ 1 1)"},
 		{&Binary{Op: token.PLUS, X: lit(1), Y: &Binary{Op: token.STAR, X: lit(2), Y: lit(3)}}, "(+ 1 (* 2 3))"},
 		{&Binary{Op: token.STAR, X: &Binary{Op: token.PLUS, X: lit(1), Y: lit(2)}, Y: lit(3)}, "(* (+ 1 2) 3)"},
+		{&Unary{Op: token.BANG, X: &Ident{Name: "x"}}, "(! x)"},
 	}
 	for _, tt := range tests {
 		if got := Print(tt.expr); got != tt.want {
